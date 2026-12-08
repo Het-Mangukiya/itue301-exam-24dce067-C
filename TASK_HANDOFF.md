@@ -46,9 +46,9 @@ This is the single source of truth for project progress and takeover. Update thi
 4. Install declared packages with `npm install`. Check that MongoDB is actually running before API testing. The smoke-test database is a temporary local database, not an Atlas account.
 5. Start API and UI in separate terminals with `npm run dev:backend` and `npm run dev:frontend`.
 6. To seed hubs, configure `.env`, then run `npm run seed`.
-7. Roll number/batch confirmed as `24DCE067` / `C`; report draft is `24DCE067_SetA_Report.pdf`. Student-specific items still needed: required Postman/DevTools/Compass screenshots and final publication verification.
+7. Roll number/batch confirmed as `24DCE067` / `C`; report draft is `24DCE067_SetA_Report.pdf`. Student-specific items still needed: required Postman/DevTools/Compass screenshots.
 8. A local `main` Git repository is initialized and project files are committed. The supplied exam PDF is intentionally excluded from public publication; `.gitignore` keeps it local. Existing local commit: `c3c11021ab7fac75782c7d48381d951c42c5c3c6` (contains the supplied author email; do not publish this history).
-9. The requested public repository exists at `Het-Mangukiya/itue301-exam-24DCE067-C`; its `main` branch currently contains a Set B Library project. The user explicitly chose Set A only on `main`, replacing that remote branch, and approved a fresh Set A-only root commit using the GitHub noreply address. Keep the existing local commit/history unchanged; use a guarded force push and verify the resulting remote SHA.
+9. The user explicitly chose Set A only on `main`, replacing the existing Set B branch, and approved a fresh Set A-only root commit using the GitHub noreply address. Published to `https://github.com/Het-Mangukiya/itue301-exam-24dce067-C`; publication root commit: `5ca3bd571607db1c91f772c89b7fc5de2210ef4a`. Keep the existing local commit/history unchanged.
 
 ## Validation log
 
@@ -67,5 +67,5 @@ This is the single source of truth for project progress and takeover. Update thi
 - Final API log sample: `[POST] [/api/v1/parcels] [201] [3.07 ms]` precedes `[NOTIFY] done` exactly 2 seconds after the notification starts. Booking returned 201 in 5 ms while ignoring a forged client charge and computing ₹120 server-side.
 - Notification listener failure was injected locally and logged without terminating the process.
 - Created and validated a four-page draft `24DCE067_SetA_Report.pdf` with genuine browser screenshots and measured local evidence. It explicitly marks Postman, DevTools Slow 3G, and Compass screenshots as pending instead of presenting substitutes as official evidence.
-- Initialized and committed local `main` with the supplied author identity; verified no `.env` or supplied exam PDF is published. GitHub CLI is authenticated. User approved replacing remote `main` with Set A-only content using a new root commit and noreply identity; publication is pending.
+- Published Set A-only root commit `5ca3bd571607db1c91f772c89b7fc5de2210ef4a` to public `main` using a force-with-lease pinned to the previously verified Set B SHA `d779e89387119da78594f494393b5b6047ac2572`. Verified the remote branch SHA and handoff file. Commit uses the GitHub noreply address; the supplied exam PDF, `.env`, and personal-email history were not published. Local `main` remains at `c3c11021ab7fac75782c7d48381d951c42c5c3c6`.
 - MongoDB ping initially failed with `ECONNREFUSED`; a temporary local MongoDB instance was started for the smoke test, then both service sessions and test data were stopped/cleaned up.
