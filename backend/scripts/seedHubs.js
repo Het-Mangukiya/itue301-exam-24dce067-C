@@ -1,4 +1,12 @@
-require('dotenv').config({ path: require('node:path').resolve(__dirname, '../../.env') });
+const fs = require('node:fs');
+const path = require('node:path');
+const dotenv = require('dotenv');
+
+for (const envPath of [path.resolve(__dirname, '../../.env'), path.resolve(__dirname, '../.env')]) {
+  if (fs.existsSync(envPath)) {
+    dotenv.config({ path: envPath });
+  }
+}
 
 const mongoose = require('mongoose');
 const Hub = require('../models/Hub');
@@ -6,6 +14,7 @@ const Hub = require('../models/Hub');
 const hubs = [
   { name: 'Ahmedabad Central Hub', city: 'Ahmedabad', pincode: '380001', isOperational: true },
   { name: 'Surat Distribution Hub', city: 'Surat', pincode: '395003', isOperational: true },
+  { name: 'Rajkot Express Hub', city: 'Rajkot', pincode: '360001', isOperational: true },
   { name: 'Vadodara Regional Hub', city: 'Vadodara', pincode: '390001', isOperational: false },
 ];
 

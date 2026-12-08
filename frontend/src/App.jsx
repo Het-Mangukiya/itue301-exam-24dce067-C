@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
 import NavBar from './components/NavBar';
 import ProtectedRoute from './components/ProtectedRoute';
 import { AuthProvider } from './context/AuthContext';
@@ -22,11 +22,27 @@ export default function App() {
           </Route>
           <Route element={<ProtectedRoute role="agent" />}>
             <Route
-              element={<Suspense fallback={<main className="page-shell"><p className="notice">Loading agent tools…</p></main>}><AgentPanel /></Suspense>}
+              element={(
+                <Suspense fallback={<main className="page-shell"><p className="notice">Loading agent tools…</p></main>}>
+                  <AgentPanel />
+                </Suspense>
+              )}
               path="/agent"
             />
           </Route>
-          <Route element={<main className="page-shell"><h1>Page not found</h1></main>} path="*" />
+          <Route
+            element={(
+              <main className="page-shell">
+                <section className="empty-state">
+                  <span className="empty-icon">404</span>
+                  <h1>Page not found</h1>
+                  <p>The page you requested does not exist or has been moved.</p>
+                  <Link className="button button-primary empty-cta" to="/">Return to SwiftParcel</Link>
+                </section>
+              </main>
+            )}
+            path="*"
+          />
         </Routes>
       </BrowserRouter>
     </AuthProvider>

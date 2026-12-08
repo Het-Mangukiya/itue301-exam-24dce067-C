@@ -55,7 +55,24 @@ router.post('/', authGuard, authorize('customer'), validateParcel, async (req, r
       email: customer.email,
     });
 
+    await parcel.populate('originHubId', 'name city');
     return res.status(201).json({ success: true, parcel });
+  } catch (error) {
+    return next(error);
+  }
+});
+
+router.get('/', authGuard, authorize('agent', 'admin'), async (req, res, next) => {
+  try {
+    const filter = {};
+    if (typeof req.query.status === 'string' && req.query.status !== 'all') {
+      filter.status = req.query.status;
+    }
+    const parcels = await Parcel.find(filter)
+      .populate('originHubId', 'name city')
+      .populate('customerId', 'name email phone')
+      .sort({ createdAt: -1 });
+    return res.status(200).json({ success: true, parcels });
   } catch (error) {
     return next(error);
   }
@@ -89,7 +106,7 @@ router.patch('/:id/cancel', authGuard, authorize('customer'), async (req, res, n
       { _id: parcel._id, customerId: req.user.id, status: 'booked' },
       { $set: { status: 'cancelled' } },
       { new: true, runValidators: true },
-    );
+    ).populate('originHubId', 'name city');
     if (!updatedParcel) {
       return res.status(400).json({ success: false, message: 'Only booked parcels can be cancelled.' });
     }
@@ -117,7 +134,9 @@ router.patch('/:id/status', authGuard, authorize('agent'), async (req, res, next
       { _id: parcel._id, status: parcel.status },
       { $set: { status: nextStatus } },
       { new: true, runValidators: true },
-    );
+    )
+      .populate('originHubId', 'name city')
+      .populate('customerId', 'name email phone');
     if (!updatedParcel) {
       return res.status(400).json({ success: false, message: 'Parcel status changed; reload before updating it again.' });
     }

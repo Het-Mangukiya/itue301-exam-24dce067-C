@@ -18,10 +18,12 @@ Runtime versions and dependency status are tracked in [TASK_HANDOFF.md](./TASK_H
    ```
 
 2. Copy `.env.example` to `.env`, set `MONGO_URI`, choose a private random `JWT_SECRET`, and set `PORT` (default example: `5000`). Do not commit `.env`.
-3. Seed three hubs, including one non-operational hub:
+3. Seed hubs (including one non-operational hub), or seed full local demo data (hubs, sample customer/agent accounts, and parcels across all statuses):
 
    ```sh
    npm run seed
+   # or for hubs + demo accounts + sample parcels:
+   npm run seed:demo
    ```
 
 4. Start the API and frontend in separate terminals:
@@ -31,9 +33,9 @@ Runtime versions and dependency status are tracked in [TASK_HANDOFF.md](./TASK_H
    npm run dev:frontend
    ```
 
-   The backend can also be started with `npm start`. The frontend runs at the URL printed by Vite (normally `http://localhost:5173`). Its API base defaults to `http://localhost:5000/api/v1`; set `VITE_API_URL` in the frontend environment if needed.
+   The backend can also be started with `npm start` (or `node server.js` inside `backend/`). The frontend runs at the URL printed by Vite (normally `http://localhost:5173`). Its API base defaults to `http://localhost:5000/api/v1`; set `VITE_API_URL` in the frontend environment if needed.
 
-5. Register a customer with `POST /api/v1/auth/register` and sign in through the frontend. To enable the agent panel, create an agent account directly in MongoDB with `role: "agent"` as required by the examination brief; public registration always assigns the customer role.
+5. Register a customer from the **Create account** tab in the UI (or `POST /api/v1/auth/register`) and sign in. Public registration always assigns the `customer` role; `npm run seed:demo` also provisions a local `agent` account (`agent@swiftparcel.test`) and sample customer (`customer@swiftparcel.test`) for testing the Agent Panel.
 
 ## Project structure
 
@@ -44,12 +46,12 @@ backend/
   middleware/         request logger, auth, authorization, validation, errors
   models/             Customer, Hub, Parcel Mongoose schemas
   routes/             auth, hubs, parcels REST endpoints
-  scripts/            hub seed script
+  scripts/            hub and demo seed scripts
   server.js
 frontend/
   src/components/     NavBar, ParcelCard, ProtectedRoute
   src/context/        AuthContext
-  src/pages/          Login, booking, parcel list, lazy AgentPanel
+  src/pages/          Login/Register, booking, parcel list, lazy AgentPanel
   src/App.jsx         browser routes and lazy route setup
 TASK_HANDOFF.md       implementation status and agent takeover notes
 ```
@@ -62,9 +64,11 @@ All endpoints are under `/api/v1`:
 |---|---|---|
 | POST | `/auth/register` | Public; always creates a customer |
 | POST | `/auth/login` | Public; returns a one-hour JWT |
+| GET | `/auth/me` | Authenticated; returns current user profile |
 | GET | `/hubs` | Public; cached for 60 seconds |
 | PATCH | `/hubs/:id` | Agent; toggle or set operation status |
 | POST | `/parcels` | Customer; validates and books a parcel |
+| GET | `/parcels` | Agent / Admin; lists all parcels (optional `?status=`) |
 | GET | `/parcels/my` | Customer; own parcels, newest first |
 | PATCH | `/parcels/:id/cancel` | Customer; owner only, booked parcels only |
 | PATCH | `/parcels/:id/status` | Agent; advances one step in the status flow |
@@ -83,10 +87,10 @@ The eager-loading baseline was measured by temporarily importing AgentPanel dire
 
 | Build | Main JS bundle | Main JS gzip |
 |---|---:|---:|
-| Before lazy loading (eager AgentPanel) | 193.94 kB | 63.54 kB |
-| After lazy loading (current build) | 194.76 kB | 64.01 kB |
+| Before lazy loading (eager AgentPanel) | 218.55 kB | 69.73 kB |
+| After lazy loading (current build) | 211.91 kB | 68.77 kB |
 
-The lazy route keeps AgentPanel in a separate 0.61 kB chunk (0.33 kB gzip), fetched only when `/agent` is opened. The main JS is 0.82 kB larger than the eager baseline because this small panel saves less code than the dynamic-import overhead; the benefit here is deferred route loading rather than a smaller main file. Vite's normal chunking is used; forcing a manual chunk caused the production HTML to preload AgentPanel eagerly, so that configuration was removed. Capture the build output and a DevTools Network screenshot using Slow 3G showing that the chunk loads only after opening `/agent`.
+The lazy route keeps AgentPanel in a separate 8.00 kB chunk (2.59 kB gzip), fetched only when `/agent` is opened, reducing the initial main JS bundle by 6.64 kB. Vite's normal chunking is used; forcing a manual chunk caused the production HTML to preload AgentPanel eagerly, so that configuration was removed. Capture the build output and a DevTools Network screenshot using Slow 3G showing that the chunk loads only after opening `/agent`.
 
 ### Hub response times
 

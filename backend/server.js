@@ -1,4 +1,16 @@
-require('dotenv').config({ path: require('node:path').resolve(__dirname, '../.env') });
+const fs = require('node:fs');
+const path = require('node:path');
+const dotenv = require('dotenv');
+
+const envPaths = [
+  path.resolve(__dirname, '../.env'),
+  path.resolve(__dirname, '.env'),
+];
+for (const envPath of envPaths) {
+  if (fs.existsSync(envPath)) {
+    dotenv.config({ path: envPath });
+  }
+}
 
 const cors = require('cors');
 const express = require('express');
@@ -18,7 +30,7 @@ if (missingEnvironment.length > 0) {
 
 const app = express();
 app.use(requestLogger);
-app.use(cors());
+app.use(cors({ exposedHeaders: ['X-Cache'] }));
 app.use(express.json());
 app.use('/api/v1', apiRouter);
 app.use(notFound);
