@@ -37,7 +37,7 @@ This is the single source of truth for project progress and takeover. Update thi
 | Async booking notification | Implemented; live timing/error checks passed | Shared EventEmitter; 201 response precedes 2-second notification completion; listener failures are caught. |
 | README/run instructions/analysis | Implemented | Includes Richardson level, scaling analysis, and evidence tables. |
 | Build, dependency, and API verification | Passed for implemented flows | `npm run build`; `npm audit` zero vulnerabilities; browser checks, schema validators, API edge/concurrency tests, cache measurements, and async-event ordering. |
-| Exam-only submission evidence | Draft in progress | `24DCE067_SetA_Report.pdf` contains genuine browser screenshots, measured build/cache data, and local API/DB evidence; genuine Postman 201 and validation/cache, DevTools Slow 3G, server-log ordering, and Compass/Atlas screenshots remain required. |
+| Exam-only submission evidence | Not part of current submission | The user specified that the final submission needs the repository link only; screenshots and report evidence are not required for this publication and were not included in the push. |
 
 ## Takeover notes
 
@@ -47,9 +47,9 @@ This is the single source of truth for project progress and takeover. Update thi
 4. Install declared packages with `npm install`. Check that MongoDB is actually running before API testing. The smoke-test database is a temporary local database, not an Atlas account.
 5. Start API and UI in separate terminals with `npm run dev:backend` and `npm run dev:frontend`.
 6. To seed hubs, configure `.env`, then run `npm run seed`.
-7. Roll number/batch confirmed as `24DCE067` / `C`; report draft is `24DCE067_SetA_Report.pdf`. Student-specific items still needed: required Postman/DevTools/Compass screenshots.
+7. Roll number/batch confirmed as `24DCE067` / `C`; report draft is `24DCE067_SetA_Report.pdf`. The user's current submission direction is repository link only; do not add screenshots or report evidence unless asked again.
 8. A local `main` Git repository is initialized and project files are committed. The supplied exam PDF is intentionally excluded from public publication; `.gitignore` keeps it local. Existing local commit: `c3c11021ab7fac75782c7d48381d951c42c5c3c6` (contains the supplied author email; do not publish this history).
-9. The user explicitly chose Set A only on `main`, replacing the existing Set B branch, and approved a fresh Set A-only repository history using the GitHub noreply address. The public repository is `https://github.com/Het-Mangukiya/itue301-exam-24dce067-C`, and `main` is at final SHA `5a0ba73ff516d8593f04e9723667c55427217d3f`. Keep the existing local commit/history unchanged.
+9. The user explicitly chose Set A only on `main`, replacing the existing Set B branch, and approved a fresh Set A-only repository history using the GitHub noreply address. The public repository is `https://github.com/Het-Mangukiya/itue301-exam-24dce067-C`; the latest code publication is commit `2647c3ee3f1d8d106502e4cd0e6cc076759514c6`. Keep the existing local commit/history unchanged.
 10. Local test setup is currently running: MongoDB on `127.0.0.1:27017`, API on `http://localhost:5000`, and Vite frontend on `http://localhost:5173`. Three sample hubs were seeded. The `.env` is local, private, and ignored by Git; do not copy it to the repository.
 
 ## Independent QA pass — 2026-12-08
@@ -60,6 +60,13 @@ This is the single source of truth for project progress and takeover. Update thi
 - Backend syntax: direct `node --check` passed for project backend JavaScript files.
 - Live MongoDB/API smoke tests used a project-local temporary MongoDB instance on port 27018, with data and process artifacts removed afterward; no real `.env` was created. Verified public/role-sensitive authentication, 201 registration, 409 duplicate email, malformed JSON 400, missing JWT 401, hub MISS→HIT headers, inoperative-hub and weight 400 paths, forged-charge protection (₹135 for 2 kg express), 200/400 cancel behavior, forward-only status transitions, invalid ObjectId 400, 403 role boundaries, 404 routing, hub cache invalidation, and status/cancel concurrency (one 200 and one 400).
 - Remaining evidence gaps: genuine Postman 201 and validation/cache screenshots, a DevTools Network screenshot under Slow 3G, a server-console capture showing POST response log ordering before `[NOTIFY] done`, and a MongoDB Compass/Atlas saved-Parcel screenshot remain user-dependent. The public repository and final SHA are verified and are not pending evidence.
+
+## Latest code publication
+
+- Published the signup/authentication, customer booking and parcel-list UX, agent operations, demo-data seeder, environment examples, and updated run documentation in commit `2647c3ee3f1d8d106502e4cd0e6cc076759514c6`.
+- Validation for this code batch passed: production build, `npm audit` (zero vulnerabilities), backend JavaScript syntax checks, `git diff --check`, demo-seeder syntax, Postman JSON syntax, and live API regressions for signup/login/roles, hub-cache invalidation, and parcel access.
+- The public `main` branch was verified at the prior published parent before push and advanced normally to the code commit above. `.env`, screenshots, the generated Postman collection, the exam PDF, and personal-email history were excluded from the push.
+- The build and live API/frontend were available locally during testing. The repository has no configured Git remote in this checkout; publication used authenticated GitHub HTTPS without changing the existing local `main` history.
 
 ## Validation log
 
@@ -78,5 +85,5 @@ This is the single source of truth for project progress and takeover. Update thi
 - Final API log sample: `[POST] [/api/v1/parcels] [201] [3.07 ms]` precedes `[NOTIFY] done` exactly 2 seconds after the notification starts. Booking returned 201 in 5 ms while ignoring a forged client charge and computing ₹120 server-side.
 - Notification listener failure was injected locally and logged without terminating the process.
 - Created and validated a four-page draft `24DCE067_SetA_Report.pdf` with genuine browser screenshots and measured local evidence. It explicitly marks Postman, DevTools Slow 3G, and Compass screenshots as pending instead of presenting substitutes as official evidence.
-- Public repository publication is complete. Public `main` final SHA: `5a0ba73ff516d8593f04e9723667c55427217d3f` (`https://github.com/Het-Mangukiya/itue301-exam-24dce067-C`). The supplied exam PDF, `.env`, and personal-email history are not published. Local `main` remains at `c3c11021ab7fac75782c7d48381d951c42c5c3c6`.
+- Public repository publication is complete. Latest code commit: `2647c3ee3f1d8d106502e4cd0e6cc076759514c6` (`https://github.com/Het-Mangukiya/itue301-exam-24dce067-C`). The supplied exam PDF, `.env`, screenshots, and personal-email history are not published. Local `main` remains at `c3c11021ab7fac75782c7d48381d951c42c5c3c6`.
 - MongoDB ping initially failed with `ECONNREFUSED`; a temporary local MongoDB instance was started for the smoke test, then both service sessions and test data were stopped/cleaned up.
